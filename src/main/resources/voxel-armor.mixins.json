@@ -10,7 +10,8 @@
     "ModelFeatureRendererMixin",
     "ModelPartMixin",
     "ModelPartAccessor",
-    "EMFModelPartMixin"
+    "EMFModelPartMixin",
+    "MultiPackResourceManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -3,7 +3,6 @@ package dev.compat.voxelarmor;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import java.io.InputStream;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -88,7 +87,7 @@ public final class VoxelArmorCache {
     public static void renderBoneMesh(
             VoxelMesh mesh,
             ModelPart part,
-            Pose pose,
+            PoseStack stack,
             VertexConsumer consumer,
             int light,
             int overlay,
@@ -103,13 +102,12 @@ public final class VoxelArmorCache {
             float extraOz
     ) {
         if (mesh != null && !mesh.isEmpty()) {
-            PoseStack stack = new PoseStack();
-            stack.last().pose().set(pose.pose());
-            stack.last().normal().set(pose.normal());
+            stack.pushPose();
             stack.translate((ox + extraOx) / 16.0F, (oy + extraOy) / 16.0F, extraOz / 16.0F);
             stack.scale(sx, sy, sz);
             stack.translate(0.0F, -oy / 16.0F, 0.0F);
             mesh.render(stack, consumer, light, overlay, color);
+            stack.popPose();
         }
     }
 

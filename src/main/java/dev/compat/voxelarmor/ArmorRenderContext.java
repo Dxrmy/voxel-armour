@@ -184,12 +184,12 @@ public final class ArmorRenderContext {
             if (var15 != null) {
                 var1.pushPose();
                 var0.translateAndRotate(var1);
-                VoxelArmorCache.renderBoneMesh(var15, var0, var1.last(), var2, var3, var4, var5, var16, var17, var18, var19, var20, var21, var22, var23);
+                VoxelArmorCache.renderBoneMesh(var15, var0, var1, var2, var3, var4, var5, var16, var17, var18, var19, var20, var21, var22, var23);
                 if (var15 == var11.head && var11.headHat != null && var9.enableOuterLayer) {
                     VoxelArmorCache.renderBoneMesh(
                         var11.headHat,
                         var0,
-                        var1.last(),
+                        var1,
                         var2,
                         var3,
                         var4,
