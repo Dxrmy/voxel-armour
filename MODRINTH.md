@@ -54,42 +54,9 @@
 </div>
 
 <details>
-<summary><strong>Technical Details &amp; Building from Source</strong></summary>
+<summary><strong>Technical Details</strong></summary>
 
 - `VoxelMesh` + `VoxelArmorCache` build cached per-texture 3D voxel meshes for adult, baby, wolf, and horse armor layers.
 - `HumanoidArmorLayerMixin`, `EquipmentLayerRendererMixin`, `ModelFeatureRendererMixin`, and `SubmitNodeCollectionMixin` render the 3D voxel pass cleanly without breaking EMF or Iris shadow passes (`ShadowPassHelper`).
-- Compiles directly with **JDK 21** (`javac --release 21` + `jar`) against the Minecraft `26.3` client jar, `fabric-loader`, and optional `modmenu` / `iris`:
-
-```powershell
-$javac = "javac.exe"
-$jar   = "jar.exe"
-$libs  = "$env:APPDATA\PrismLauncher\libraries"
-$mods  = "$env:APPDATA\PrismLauncher\instances\YOUR_INSTANCE\minecraft\mods"
-
-$cpEntries = @(
-  (Get-ChildItem $libs -Recurse -Filter 'minecraft-26.3-client.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'sponge-mixin-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'joml-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'jspecify-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'fastutil-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'guava-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'gson-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'brigadier-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'authlib-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'datafixerupper-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'fabric-loader-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $libs -Recurse -Filter 'slf4j-api-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $mods -Filter 'modmenu-*.jar' | Select-Object -First 1 -ExpandProperty FullName),
-  (Get-ChildItem $mods -Filter 'iris-*.jar' | Select-Object -First 1 -ExpandProperty FullName)
-) | Where-Object { $_ -and (Test-Path $_) }
-
-$cp = $cpEntries -join ';'
-New-Item -ItemType Directory -Path build\classes -Force | Out-Null
-
-$javaFiles = Get-ChildItem src\main\java -Recurse -Filter '*.java' | Select-Object -ExpandProperty FullName
-& $javac --release 21 -cp $cp -d build\classes $javaFiles
-Copy-Item -Path src\main\resources\* -Destination build\classes -Recurse -Force
-& $jar cf build\voxel-armor-1.0.0.jar -C build\classes .
-```
 
 </details>
