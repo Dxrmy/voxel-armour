@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "voxel-armor",
+  "version": "1.0.0",
+  "name": "Voxel Armor",
+  "description": "Renders equipped humanoid armor in standalone 3D voxels.",
+  "authors": ["Dxrmy"],
+  "icon": "assets/voxel-armor/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "modmenu": [
+      "dev.compat.voxelarmor.VoxelArmorModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "voxel-armor.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "26.3"
+  }
+}
